@@ -1,0 +1,71 @@
+{
+  "name": "educoder-dsh",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "头歌（EduCoder）作业自动化 DSH 插件（educoder-dsh）：以 dsh-educoder 为基线的自维护分支。",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./lib/api": "./lib/api.js",
+    "./lib/flow": "./lib/flow.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "tests",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "LICENSE.dsh-educoder"
+  ],
+  "scripts": {
+    "test": "node tests/smoke.test.mjs && node tests/solve-loop.test.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "educoder",
+    "头歌",
+    "cordis",
+    "automation",
+    "homework"
+  ],
+  "license": "MIT",
+  "author": "isheng-eqi",
+  "engines": {
+    "node": ">=20.3",
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Elw5D-Shannon/educoder-dsh.git"
+  },
+  "homepage": "https://github.com/Elw5D-Shannon/educoder-dsh#readme",
+  "bugs": {
+    "url": "https://github.com/Elw5D-Shannon/educoder-dsh/issues"
+  },
+  "devDependencies": {
+    "@deepseek-ai/schemastery": "3.18.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": ">=3.0.0 <4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  },
+  "contributors": [
+    "Elw5D-Shannon"
+  ]
+}
