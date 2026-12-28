@@ -1,7 +1,7 @@
 # educoder-dsh
 
 > **分支说明**：本仓库是 [isheng-eqi/dsh-educoder](https://github.com/isheng-eqi/dsh-educoder)（MIT）的自维护分支，
-> 基线版本 1.1.0，当前为 P0 骨架（DSH `0.3.0-rc.2`）。上游版权与许可见 `LICENSE.dsh-educoder`；
+> 基线版本 1.1.0，已完成 P0（DSH `0.3.0-rc.2` 兼容、离线测试 128 项通过）。上游版权与许可见 `LICENSE.dsh-educoder`；
 > 本仓库整体按 Apache-2.0 发布。
 
 **头歌（EduCoder）作业自动化** — 一个 DSH 插件：全量扫描账号里所有未完成的作业，然后一次做完。
@@ -92,23 +92,20 @@ https://www.educoder.net/tasks/AGUY4O7A/4197532                ← 只有作业�
 
 ## 安装
 
-包名 `dsh-educoder`，bundle 行 id 是 `educoder`。
+包名 `educoder-dsh`，bundle 行 id 是 `educoder`。
 
 ```bash
-# npm（推荐，预构建安装还能跳过构建授权）
-#   target: dsh-educoder
-# 从 GitHub 装：
-#   target: github:isheng-eqi/dsh-educoder
+# 从 GitHub 装（DSH 内 plugin_manager install_bundle）：
+#   target: github:Elw5D-Shannon/educoder-dsh
 # 从本地目录装：
-#   target: <本目录绝对路径>
+#   target: D:\projects\educoder-dsh
 ```
 
-三种方式装的是同一份代码。npm 上的是 [`dsh-educoder`](https://www.npmjs.com/package/dsh-educoder)，
-发布包只含 12 个文件（`index.js`、`lib/`、`tests/`、`locale/`、`icon.svg`、
-`cordis.patch.yml`、`README`、`LICENSE`），不含 `node_modules`。
+发布包包含 `index.js`、`lib/`、`tests/`、`locale/`、`icon.svg`、
+`cordis.patch.yml`、`README`、`LICENSE`、`LICENSE.dsh-educoder`，不含 `node_modules`。
 
-装好后 `~/.dsh/profiles/<profile>/cordis.patch.yml` 里会出现 `educoder` 这一行，
-在它的 `config` 下填 `login` / `password` 即可 —— **config 是热应用的，不用重启**。
+装好后 `~/.dsh/profiles/<profile>/package.json` 会出现 `educoder-dsh`，
+profile 的配置里会出现 `educoder` 这一行；在它的 `config` 下填 `login` / `password` 即可 —— **config 是热应用的，不用重启**。
 
 配置改完后可以直接自检：
 
@@ -124,8 +121,8 @@ educoder_account  url: <你的作业链接>
 对方只需要有 DSH 和一台能联网的机器，三步：
 
 1. **装** —— DSH 里 `plugin_manager`，`action: install_bundle`，
-   `target: dsh-educoder`（npm）或 `target: github:isheng-eqi/dsh-educoder`（GitHub）。
-   两者都是公开的，不需要任何凭据。包名是新的，首次加载直接生效，**不用重启**。
+   `target: github:Elw5D-Shannon/educoder-dsh`（GitHub）。
+   仓库是公开的，不需要任何凭据。包名是新的，首次加载直接生效，**不用重启**。
 2. **填自己的账号** —— 设置界面里这个插件的配置卡片，或 profile 的 `cordis.patch.yml`。
    填的是使用者自己的头歌账号；插件驱动的就是配置里那个账号。
 3. **说一句话** —— 「还有哪些作业没做」（`educoder_sweep mode=scan`，零 token），
